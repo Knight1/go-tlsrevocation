@@ -1,0 +1,17 @@
+# Test binaries and coverage profiles
+*.test
+*.out
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Dot files and folders of editors and other tools
+.*
+!.gitattributes
+!.github/
+!.gitignore
+
+# Notes: the README is the only one to publish
+*.md
+!README.md
