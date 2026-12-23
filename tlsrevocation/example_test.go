@@ -6,7 +6,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/Knight1/go-tlsrevocation"
+	"github.com/Knight1/go-tlsrevocation/tlsrevocation"
 )
 
 // These are compiled, but never run: they'd connect to real servers.
