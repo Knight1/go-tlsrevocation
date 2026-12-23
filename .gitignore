@@ -15,3 +15,6 @@ go.work.sum
 # Notes: the README is the only one to publish
 *.md
 !README.md
+
+# The vendored dependencies are committed as they are
+!vendor/**

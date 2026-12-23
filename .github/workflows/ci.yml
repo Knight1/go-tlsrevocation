@@ -23,24 +23,25 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      # The dependencies are vendored, so there's nothing to download for them
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
 
       - name: Run go vet
-        run: go vet ./...
+        run: go vet -mod=vendor ./...
 
       - name: Run go fmt
         run: |
-          if [ "$(gofmt -s -l . | wc -l)" -gt 0 ]; then
+          if [ "$(gofmt -s -l tlsrevocation | wc -l)" -gt 0 ]; then
             echo "Code formatting issues found:"
-            gofmt -s -d .
+            gofmt -s -d tlsrevocation
             exit 1
           fi
 
       - name: Run tests
-        run: go test -v -race ./...
+        run: go test -mod=vendor -v -race ./...
 
       # Once, on the latest Go: an older one can have standard library vulnerabilities
       # that are only fixed in the latest
