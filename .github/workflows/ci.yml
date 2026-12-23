@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # Test the Go versions of the matrix, not a newer one that go.mod may ask for
+      GOTOOLCHAIN: local
+    strategy:
+      matrix:
+        go-version: ['oldstable', 'stable']
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ matrix.go-version }}
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run go fmt
+        run: |
+          if [ "$(gofmt -s -l . | wc -l)" -gt 0 ]; then
+            echo "Code formatting issues found:"
+            gofmt -s -d .
+            exit 1
+          fi
+
+      - name: Run tests
+        run: go test -v -race ./...
+
+      # Once, on the latest Go: an older one can have standard library vulnerabilities
+      # that are only fixed in the latest
+      - name: Check for known vulnerabilities
+        if: matrix.go-version == 'stable'
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
